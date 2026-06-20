@@ -1,0 +1,200 @@
+# Fraud Detection Pipeline Using Machine Learning
+
+## Abstract
+
+Fraudulent financial transactions cause significant losses to businesses and customers worldwide. Detecting fraud is challenging because fraudulent transactions are extremely rare compared to legitimate transactions, resulting in a highly imbalanced dataset. The objective of this project is to build a machine learning-based fraud detection pipeline capable of identifying fraudulent transactions with high accuracy and reliability.
+
+To address the class imbalance problem, the Synthetic Minority Over-sampling Technique (SMOTE) was applied to the training data. Two classification algorithms, Logistic Regression and Random Forest, were trained and evaluated using Precision, Recall, and ROC-AUC metrics. The results demonstrate the effectiveness of machine learning techniques in detecting fraudulent transactions while minimizing false negatives.
+
+---
+
+# 1. Introduction
+
+Fraud detection is one of the most important applications of machine learning in the financial sector. Credit card fraud can lead to substantial financial losses and security risks. Traditional rule-based systems often fail to identify new fraud patterns, making machine learning a powerful alternative.
+
+This project focuses on developing a supervised learning pipeline for fraud detection using a highly imbalanced credit card transaction dataset. The project emphasizes proper handling of class imbalance and model evaluation using suitable metrics rather than relying solely on accuracy.
+
+---
+
+# 2. Objectives
+
+The main objectives of this project are:
+
+* Analyze a real-world credit card transaction dataset.
+* Handle class imbalance using SMOTE.
+* Train classification models for fraud detection.
+* Compare the performance of Logistic Regression and Random Forest.
+* Evaluate models using Precision, Recall, and ROC-AUC.
+* Visualize model performance using confusion matrices and ROC curves.
+
+---
+
+# 3. Dataset Description
+
+The dataset used in this project is the Credit Card Fraud Detection Dataset containing anonymized transaction records.
+
+Dataset Characteristics:
+
+* Total Transactions: 284,807
+* Fraudulent Transactions: 492
+* Legitimate Transactions: 284,315
+* Features: 30
+* Target Variable: Class
+
+Target Variable:
+
+* 0 → Legitimate Transaction
+* 1 → Fraudulent Transaction
+
+The dataset is highly imbalanced, making fraud detection a challenging classification problem.
+
+---
+
+# 4. Technologies Used
+
+* Python
+* Pandas
+* NumPy
+* Matplotlib
+* Seaborn
+* Scikit-Learn
+* Imbalanced-Learn (SMOTE)
+* Jupyter Notebook
+
+---
+
+# 5. Methodology
+
+## 5.1 Data Loading
+
+The dataset was loaded into a Pandas DataFrame for analysis and preprocessing.
+
+## 5.2 Data Exploration
+
+Basic dataset analysis was performed using:
+
+* Dataset shape
+* Data types
+* Summary statistics
+* Missing value detection
+
+No missing values were found in the dataset.
+
+## 5.3 Class Imbalance Analysis
+
+A count plot was generated to visualize the distribution of fraudulent and non-fraudulent transactions.
+
+The analysis revealed severe class imbalance, with fraud cases representing a very small fraction of total transactions.
+
+## 5.4 Data Preprocessing
+
+The dataset was divided into:
+
+* Features (X)
+* Target Variable (y)
+
+A train-test split was performed before applying SMOTE to prevent data leakage.
+
+## 5.5 Feature Scaling
+
+StandardScaler was used to normalize feature values before model training.
+
+## 5.6 SMOTE Oversampling
+
+SMOTE (Synthetic Minority Oversampling Technique) was applied to the training dataset to balance the minority fraud class.
+
+This resulted in an equal number of fraud and non-fraud samples in the training data.
+
+---
+
+# 6. Model Development
+
+## 6.1 Logistic Regression
+
+Logistic Regression is a linear classification algorithm commonly used for binary classification problems.
+
+The model was trained on the SMOTE-balanced dataset and evaluated using multiple performance metrics.
+
+## 6.2 Random Forest
+
+Random Forest is an ensemble learning algorithm that combines multiple decision trees to improve prediction performance and reduce overfitting.
+
+The model was trained using the balanced dataset and compared with Logistic Regression.
+
+---
+
+# 7. Performance Evaluation
+
+The models were evaluated using:
+
+### Precision
+
+Precision measures the proportion of predicted fraud cases that were actually fraudulent.
+
+### Recall
+
+Recall measures the proportion of actual fraud cases correctly detected by the model.
+
+### ROC-AUC Score
+
+ROC-AUC measures the model's ability to distinguish between fraudulent and legitimate transactions.
+
+### Confusion Matrix
+
+Confusion matrices were generated for both models to visualize classification performance.
+
+### ROC Curve
+
+ROC curves were plotted to compare the discrimination ability of both algorithms.
+
+---
+
+# 8. Results
+
+The results indicate that both models successfully detected fraudulent transactions after applying SMOTE.
+
+Key observations:
+
+* SMOTE significantly improved fraud detection capability.
+* Logistic Regression provided reliable baseline performance.
+* Random Forest achieved superior classification performance.
+* Random Forest produced higher Precision, Recall, and ROC-AUC values.
+* ROC curve analysis confirmed better discrimination performance for Random Forest.
+
+---
+
+# 9. Screenshots Included
+
+The following screenshots are attached with the project:
+
+1. Dataset Preview
+2. Dataset Information
+3. Class Distribution
+4. SMOTE Results
+5. Logistic Regression Report
+6. Logistic Regression Confusion Matrix
+7. Random Forest Report
+8. Random Forest Confusion Matrix
+9. ROC Curve Comparison
+10. Model Comparison Table
+
+---
+
+# 10. Conclusion
+
+This project successfully developed a machine learning-based fraud detection pipeline for identifying fraudulent credit card transactions.
+
+The dataset's severe class imbalance was effectively handled using SMOTE. Logistic Regression and Random Forest models were trained and evaluated using Precision, Recall, and ROC-AUC metrics. Among the evaluated models, Random Forest demonstrated better fraud detection performance and stronger predictive capability.
+
+The project highlights the importance of proper class balancing, feature preprocessing, and metric selection when dealing with imbalanced classification problems. The developed pipeline can serve as a foundation for real-world fraud detection systems in the financial sector.
+
+---
+
+# References
+
+1. Scikit-Learn Documentation
+2. Imbalanced-Learn Documentation
+3. Credit Card Fraud Detection Dataset (Kaggle)
+4. Python Official Documentation
+5. Pandas Documentation
+6. NumPy Documentation
